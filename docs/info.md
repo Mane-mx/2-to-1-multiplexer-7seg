@@ -4,31 +4,22 @@ This file is used to generate your project datasheet. Please fill in the informa
 sections.
 
 You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
+512 kb in size, and the larger dimension should be no larger than 1024 pixels. Since this file is also shown on
+the README of your project, we recommend placing any images in the `docs/` folder and referencing them using
+relative paths.
+
 -->
 
 ## How it works
 
-This circuit takes a 4-bit binary number from the input switches (IN0 to IN3) and shows the decimal number (0 to 9) on a 7-segment display.
-
-IN0 is the least significant bit (value 1) and IN3 is the most significant bit (value 8). Inside, it uses basic logic gates (AND, OR, NOT) built from the truth table to turn on the right segments (OUT0 for segment a up to OUT6 for segment g). It does not need a clock signal because the output changes immediately when you flip a switch. If the binary input is greater than 9 (from 10 to 15), all outputs stay at 0 and the display turns off.
+This project is a 2-to-1 multiplexer with an enable switch that shows the selected input (0 or 1) on the 7-segment display. It uses four inputs: EN (ui[3]) to turn the display on or off, SEL (ui[2]) to pick the channel, D0 (ui[1]) as the first data input, and D1 (ui[0]) as the second data input. When EN is 0, all segments stay off. When EN is 1, the circuit reads D0 (if SEL = 0) or D1 (if SEL = 1) and turns on the segments (uo[0] to uo[6]) to show 0 or 1.
 
 ## How to test
 
-1. Click the green Play button in Wokwi to start the simulation.
-2. Leave all switches (IN0 to IN3) at 0 (0000). The display should show a 0.
-3. Move the switches to test the binary numbers from 1 to 9:
-	• 0001 (IN0 on) -> shows 1
-	• 0010 (IN1 on) -> shows 2
-	• 0011 (IN1 + IN0) -> shows 3
-	• 0100 (IN2 on) -> shows 4
-	• 0101 (IN2 + IN0) -> shows 5
-	• 0110 (IN2 + IN1) -> shows 6
-	• 0111 (IN2 + IN1 + IN0) -> shows 7
-	• 1000 (IN3 on) -> shows 8
-	• 1001 (IN3 + IN0) -> shows 9
-4. Try any number above 9, for example 1010 (IN3 + IN1 on, which is 10) or 1111 (all on, 15). All segments should stay off.
+1. Put EN (ui[3]) to 0 and move SEL, D0, and D1. The display should stay off.
+2. Put EN (ui[3]) to 1 and keep SEL (ui[2]) at 0. Move D0 (ui[1]) between 0 and 1 and check that the display shows 0 and 1 while D1 does nothing.
+3. Put SEL (ui[2]) to 1. Move D1 (ui[0]) between 0 and 1 and check that the display follows D1 while D0 does nothing.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Only the standard Tiny Tapeout demo board switches and 7-segment display are needed.
