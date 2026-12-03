@@ -4,7 +4,7 @@ project:
   title:        "2-to-1 Multiplexer with 7-Segment Display"      # Project title
   author:       "Jose Manuel Avalos Arellano"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Selects between two 1-bit inputs and displays the chosen bit (0 or 1) on a 7-segment display"      # One line description of what your project does
+  description:  "Selects one of two data inputs and displays its state (0 or 1) on a 7-segment display"      # One line description of what your project does
   language:     "Wokwi" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
